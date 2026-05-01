@@ -1,0 +1,355 @@
+/* Supercollector styles version 2 */
+:root {
+    --sunset-red: #D64933;
+    --horizon-blue: #004E89;
+    --background-color: #0a1929;
+    --text-color: #e0e0e0;
+    --track-background-color: rgba(255, 255, 255, 0.05);
+    --artwork-size: 185px;
+    --border-width: 2px;
+    --border-color: var(--sunset-red);
+    --cell-padding: 12px;
+    --font-family: 'Exo 2', 'Orbitron', sans-serif;
+    --font-size: 16px;
+    --collect-btn-background-color: var(--sunset-red);
+    --collect-btn-text-color: white;
+    --collector-btn-background-color: var(--horizon-blue);
+    --collector-btn-text-color: white;
+    --hud-glow: 0 0 10px rgba(214, 73, 51, 0.7);
+    --hud-glow-blue: 0 0 10px rgba(0, 78, 137, 0.7);
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 20px;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(214, 73, 51, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(0, 78, 137, 0.1) 0%, transparent 20%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hud-display {
+    background: rgba(10, 25, 41, 0.9);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--hud-glow);
+    padding: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hud-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sunset-red), transparent);
+    box-shadow: var(--hud-glow);
+}
+
+.hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(214, 73, 51, 0.3);
+}
+
+.hud-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--sunset-red), var(--horizon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.release {
+    margin: 50px 10px;
+    font-size: var(--font-size);
+    font-family: var(--font-family);
+    line-height: 1;
+}
+
+.release-wrapper {
+    border-left-width: var(--border-width);
+    border-top-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-color: var(--border-color);
+    max-width: 768px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.release-header {
+    display: flex;
+    background: var(--track-background-color);
+    border-bottom-width: var(--border-width);
+    border-color: var(--border-color);
+}
+
+.social-links {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: none;
+    gap: 10px;
+    margin: var(--cell-padding);
+}
+
+.social-link {
+    width: 1.5em;
+}
+
+.social-link:hover {
+    opacity: 0.8;
+}
+
+.release-artwork,
+.track-artwork {
+    width: var(--artwork-size);
+    height: var(--artwork-size);
+    object-fit: cover;
+}
+
+.release-info {
+    border-left-width: var(--border-width);
+    border-color: var(--border-color);
+    padding: var(--cell-padding);
+    font-size: 1.3em;
+    font-weight: 900;
+    width: 100%;
+}
+
+.artist-name:hover,
+.release-link:hover,
+.collect-btn:hover,
+.release-collect-btn:hover,
+.track-play-btn:hover,
+.track-collector:hover {
+    opacity: 0.8;
+}
+
+.release-date-and-label {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.release-date {
+    display: flex;
+    gap: 10px;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.release-year {
+    display: block;
+}
+
+.release-month,
+.release-day,
+.release-record-label,
+.track-featured-artists,
+.track-credits {
+    display: none;
+}
+
+.release-explicit,
+.track-explicit {
+    display: inline-block;
+    margin-left: 0.25em;
+    width: 0.6em;
+    margin-bottom: -0.125em;
+}
+
+.release-play-btn,
+.track-play-icon {
+    vertical-align: middle;
+}
+
+.release-num-tracks,
+.track-price-crypto {
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.release-collect {
+    margin-top: 4px;
+}
+
+.release-collect-btn {
+    background-color: var(--collect-btn-background-color);
+    color: var(--collect-btn-text-color);
+    display: block;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.release-description {
+    border-bottom-width: var(--border-width);
+    border-color: var(--border-color);
+    background: var(--track-background-color);
+    padding: 12px 16px;
+    font-size: 1em;
+    max-height: 12em;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.track {
+    display: flex;
+    border-bottom-width: var(--border-width);
+    border-color: var(--border-color);
+    height: calc(var(--artwork-size) + var(--border-width));
+    background: var(--track-background-color);
+}
+
+.track.active::after {
+    content:'';
+    position:absolute;
+    top:-2%;
+    left:-2%;
+    width:104%;
+    height:104%;
+    box-shadow: 0px 0px 0px 9999px rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+
+.track-info {
+    border-left-width: var(--border-width);
+    border-color: var(--border-color);
+    padding: var(--cell-padding);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    width: 100%;
+}
+
+.track-header {
+    display: flex;
+    align-items: flex-start;
+    column-gap: 3px;
+    font-size: 1.2em;
+    font-weight: 900;
+}
+
+.track-play-btn {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.track-name {
+    text-align: left;
+}
+
+.collect-btn {
+    background: linear-gradient(190deg, var(--sunset-red), var(--horizon-blue));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.collect-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(214, 73, 51, 0.7);
+}
+
+.track-price-crypto {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--collect-btn-background-color);
+    margin-top: 3px;
+}
+
+.track-collectors {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+.track-collectors-heading {
+    color: var(--collect-btn-background-color);
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 0.8em;
+    margin-top: 10px;
+}
+
+.track-collectors-list {
+    overflow: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.track-collector,
+.track-top-collector {
+    background-color: var(--collector-btn-background-color);
+    color: var(--collector-btn-text-color);
+    padding: 4px 6px;
+    border-radius: 6px;
+    display: inline;
+    font-size: 0.8em;
+    font-weight: 600;
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 10rem;
+}
+
+.release-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.release-link {
+    text-decoration-line: underline;
+    color: inherit;
+}
+
+.release-link:hover {
+    text-decoration-line: none;
+}
